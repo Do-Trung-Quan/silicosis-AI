@@ -4,6 +4,7 @@
   python v3_run_pg.py PG --search          # PG 6 vung (PG chinh cua de cuong)
   python v3_run_pg.py PG-shuffle           # H2: xao tron canh E1/E2, DUNG LAI cau hinh PG da chon o tung fold
   python v3_run_pg.py PG-noctx --search    # PG khong dung nut tinh (thay dan bo tinh vi de hoc tat theo noi thu thap); do lai 30 cau hinh
+  python v3_run_pg.py PG-shuffle-noctx     # vong 2 (bo tinh): H2 cho PG-noctx, DUNG LAI cau hinh PG-noctx da chon o tung fold
   them --smoke de chay thu nhanh (1 fold, 2 cau hinh, 2 epoch, 1 seed; ket qua mang duoi _smoke, khong dung bao cao)
 
 Moi fold bao cao k (0..4):
@@ -32,16 +33,19 @@ from v2_lib import within_batch_auc
 from sklearn.metrics import roc_auc_score
 
 ap = argparse.ArgumentParser()
-ap.add_argument("name", choices=["PG-global", "PG", "PG-shuffle", "PG-noctx"])
+ap.add_argument("name", choices=["PG-global", "PG", "PG-shuffle", "PG-noctx", "PG-shuffle-noctx"])
 ap.add_argument("--search", action="store_true", help="do cau hinh (bat buoc voi PG-global va PG)")
 ap.add_argument("--smoke", action="store_true", help="chay thu nhanh tren CPU")
 args = ap.parse_args()
 assert NGHE10, "PG ban 3 dung 10 cap nghe: khong dat PG_NGHE10=0"
+assert "_botinh" not in TAG, "PG bo tinh bang use_ctx=False (PG-noctx / PG-shuffle-noctx), khong dat PG_BOTINH=1"
 name = args.name
+SHUF = name in ("PG-shuffle", "PG-shuffle-noctx")
+SRC = "PG-noctx" if name == "PG-shuffle-noctx" else "PG"   # mo hinh cung cap cau hinh cho ban xao tron
 if name in ("PG-global", "PG", "PG-noctx") and not args.search:
     raise SystemExit(f"{name} can --search (do cau hinh tren validation noi bo)")
-if name == "PG-shuffle" and args.search:
-    raise SystemExit("PG-shuffle dung lai cau hinh cua PG (khai bao truoc), khong do lai")
+if SHUF and args.search:
+    raise SystemExit(f"{name} dung lai cau hinh cua {SRC} (khai bao truoc), khong do lai")
 
 SMOKE = "_smoke" if args.smoke else ""
 SEEDS = [0] if args.smoke else [0, 1, 2]
@@ -56,8 +60,8 @@ rows, te_rows = B["dev"], B["test"]
 N = len(y)
 I = lambda m: torch.as_tensor(np.where(m)[0], device=DEV)
 enc = lambda tr: encode_fold(B, tr, v["image"], v["region"], v["drop"])
-if name == "PG-shuffle":
-    SEL = json.loads((CACHE3 / f"selected_PG{TAG}{SMOKE}.json").read_text())
+if SHUF:
+    SEL = json.loads((CACHE3 / f"selected_{SRC}{TAG}{SMOKE}.json").read_text())
     SEL = {s["fold"]: s for s in SEL}
 
 
@@ -86,7 +90,7 @@ for k in FOLDS_RUN:
 
     # --- 1. chon cau hinh tren validation noi bo
     Ti = to_tensors(enc(itr), B, v)
-    if name == "PG-shuffle":
+    if SHUF:
         s = SEL[k]; cands = [(s["cau_hinh"], {kk: s[kk] for kk in SPACE})]
     else:
         cands = list(enumerate(SP))
@@ -137,7 +141,7 @@ for k in FOLDS_RUN:
     print(f"[{name}{SMOKE}] fold {k}: cau hinh {ci} epoch {ep} | {time.time() - t0:.0f}s", flush=True)
 
 stem = f"{name}{TAG}{SMOKE}"
-if name != "PG-shuffle":
+if not SHUF:
     (CACHE3 / f"selected_{stem}.json").write_text(json.dumps(chosen, indent=1))
 pd.DataFrame(log).to_csv(CACHE3 / f"log_{stem}.csv", index=False)
 for t in ("test", "test_cal", "test_drop", "test_drop_cal"):
@@ -145,7 +149,7 @@ for t in ("test", "test_cal", "test_drop", "test_drop_cal"):
 np.savez_compressed(CACHE3 / f"run_{stem}.npz", **K, chosen=json.dumps(chosen))
 if not args.smoke:
     run_config(f"tuan3_PG{TAG}/{name}", __file__, data=[FOLDS, IMG3, MERG / "cache_pg" / "clin_raw.pkl"], mo_hinh=name,
-               SEEDS=SEEDS, khong_gian_do=SPACE, so_cau_hinh=len(SP) if name != "PG-shuffle" else "dung lai cau hinh PG",
+               SEEDS=SEEDS, khong_gian_do=SPACE, so_cau_hinh=len(SP) if not SHUF else f"dung lai cau hinh {SRC}",
                cau_hinh_chon=chosen, thiet_bi=str(DEV), nghe="10 cap (v3_base.add_job_levels)")
 
 msg = []

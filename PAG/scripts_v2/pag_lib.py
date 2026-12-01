@@ -268,6 +268,7 @@ VARIANTS = {
     "PG-noMD":      dict(md=False),
     "PG-noclin":    dict(only=("Khám thực thể",), use_ctx=False, rows="imaged"),
     "PG-noctx":     dict(use_ctx=False),
+    "PG-shuffle-noctx": dict(edges="shuffle", use_ctx=False),   # vong 2: PG-shuffle theo cau hinh cua PG-noctx
     "PG-RGCN":      dict(arch="rgcn"),
     "PG-nobnn1":    dict(drop=("bnn",)),
     "PG-nobnn":     dict(drop=HIST_VARS),

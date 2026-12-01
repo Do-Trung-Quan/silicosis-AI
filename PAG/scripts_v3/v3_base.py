@@ -19,7 +19,13 @@ IMG3 = CACHE3 / "img_v3.npz"
 FOLDS = CACHE3 / "p05_folds.npz"
 
 NGHE10 = os.environ.get("PG_NGHE10", "1") == "1"
-TAG = "_nghe10" if NGHE10 else ""
+# Vong 2 (thay 26/11: bo tinh khoi moi mo hinh lam sang): PG_BOTINH=1 -> lam rong pag_lib.CTX (nhom "Boi canh" chi con
+# 1 cot hang 0) va them duoi "_botinh" vao TAG de KHONG ghi de ket qua vong 1. Mac dinh tat -> hanh vi cu y nguyen.
+BOTINH = os.environ.get("PG_BOTINH", "0") == "1"
+TAG = ("_nghe10" if NGHE10 else "") + ("_botinh" if BOTINH else "")
+if BOTINH:
+    import pag_lib as _pl
+    _pl.CTX[:] = []
 JOB_COLS = ["cviec", "pxuong", "cviec1", "cviec2"]
 JOB_LV = [f"{c}_lv" for c in JOB_COLS]
 

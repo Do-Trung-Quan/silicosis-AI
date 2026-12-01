@@ -1,0 +1,35 @@
+{
+  "ngay_chay": "2026-11-27T23:55:19",
+  "script": "v3_test_vong2.py",
+  "hash_script": {
+    "v3_test_vong2.py": "2b2f5abf487ffaa7",
+    "v3_lib.py": "80f07cc24a1f240e",
+    "v2_lib.py": "4d42ac0f30881fc4"
+  },
+  "hash_du_lieu": {
+    "khai_bao_vong2.json": "c6342359f6c4f34e",
+    "run_baselines_v3_nghe10.npz": "e270917d4d446f42",
+    "run_baselines_v3_nghe10_botinh.npz": "0615ccdbd928d3d5",
+    "run_T2_nghe10_botinh.npz": "e97a2e15086fef64",
+    "run_PG-noctx_nghe10.npz": "a9379284e305afc0",
+    "run_PG-shuffle-noctx_nghe10.npz": "362f635c8e898054",
+    "selected_T2_nghe10_botinh.json": "b00e175496b1a4a9",
+    "selected_PG-noctx_nghe10.json": "e7305d7980b8fc27",
+    "chon_baselines_v3_nghe10_botinh.csv": "08ef313f622425d3",
+    "p05_folds.npz": "8d1f4e38ea43c5a4",
+    "img_v3.npz": "10d490ce413a9d80"
+  },
+  "SEED": 42,
+  "NBOOT": 1000,
+  "phien_ban": {
+    "python": "3.13.2",
+    "numpy": "2.2.2",
+    "pandas": "2.2.3",
+    "sklearn": "1.7.2"
+  },
+  "tham_so": {
+    "che_do": "thu",
+    "sha_khai_bao": "c6342359f6c4f34e",
+    "sha_script": "2b2f5abf487ffaa7"
+  }
+}
