@@ -22,7 +22,7 @@ Hệ thống SilicoCare gồm ba repo:
 
 | Repo | Nội dung |
 | --- | --- |
-| **DO-AN-TOT-NGHIEP-E22-T02** (repo này) | Nghiên cứu, huấn luyện, đánh giá và xuất mô hình AI |
+| [**silicosis-AI**](https://github.com/Do-Trung-Quan/silicosis-AI) (repo này) | Nghiên cứu, huấn luyện, đánh giá và xuất mô hình AI |
 | [silicosis-backend](https://github.com/Hnim2910/silicosis-backend) | Backend Spring Boot + service AI FastAPI + cấu hình Docker chạy toàn hệ thống |
 | [sillicosis-web](https://github.com/Hnim2910/sillicosis-web) | Giao diện web (Next.js) |
 
@@ -66,7 +66,7 @@ Bảng đầy đủ và cách đọc các chỉ số: [doc/overview.md](doc/over
 ## 📂 3. Cấu trúc thư mục (Project Structure)
 
 ```text
-DO-AN-TOT-NGHIEP-E22-T02/
+silicosis-AI/
 ├── PAG/
 │   ├── scripts_v3/                 # Mã thí nghiệm chính: xử lý ảnh, dựng đồ thị, huấn luyện, baseline, chấm test, xuất mô hình
 │   ├── scripts_v2/                 # Thư viện dùng chung (pag_lib, v2_lib) mà scripts_v3 import
