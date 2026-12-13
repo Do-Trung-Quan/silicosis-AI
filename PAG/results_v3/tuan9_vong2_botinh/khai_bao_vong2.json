@@ -1,0 +1,76 @@
+{
+ "_ghi_chu": "KHAI BAO TRUOC cho VONG 2 (bo tinh). Viet ngay 2026-11-27, SAU khi co du doan dev cua vong 2 va TRUOC khi cham test vong 2. Commit len git truoc khi cham. KHONG sua file nay sau khi xem ket qua test vong 2; neu buoc phai sua thi ghi ly do + ngay vao 'lich_su_sua' va bao cao. Khong thay the va khong sua khai_bao_truoc_v3.json / tuan6_test_mot_lan/khoa_cau_hinh.json (vong 1 giu nguyen).",
+ "can_cu": "Thay 26/11/2026: 'chay bo tinh xem'. Nguoi lam chot: bo tinh khoi moi mo hinh dung lam sang, chay lai tren dev, khong chia lai du lieu, cham test mot lan; chi bo tinh (giu A7, bnn, cviec/pxuong).",
+ "minh_bach": {
+  "vong_1_da_xem_test": "Test vong 1 (9 mo hinh, khoa 2026-11-11) DA duoc cham va doc ket qua truoc khi quyet dinh vong 2. Vong 2 vi vay KHONG phai danh gia doc lap hoan toan: cung tap test, quyet dinh bo tinh duoc dua ra sau khi thay ket qua vong 1. Bai bao phai ghi ro dieu nay va bao ca so vong 1.",
+  "ly_do_bo_tinh": "Tinh gan voi noi thu thap (nguon du lieu), mo hinh co the hoc tat theo noi thu thap thay vi theo benh. Bo tinh de do phan loi khong dua vao loi tat nay.",
+  "khong_doi_so_voi_vong_1": "fold/dev/test (p05_folds.npz), anh (img_v3.npz), 10 cap nghe, khong gian do cau hinh, so seed, cach hieu chinh Platt, chi so, bootstrap, cac cap so sanh vong 1"
+ },
+ "cach_bo_tinh": {
+  "mo_hinh_lam_sang_phang": "PG_BOTINH=1 (v3_base.py): lam rong pag_lib.CTX, nhom 'Boi canh' chi con 1 cot hang 0; ap dung cho L0, X0, L2, X2, B3b, GAT, T2. Do lai cau hinh tu dau tren validation noi bo.",
+  "PG": "PG-noctx (pag_lib VARIANTS use_ctx=False): che nut tinh (nut 12) trong do thi, do lai 30 cau hinh. Train ngay 2026-11-26.",
+  "PG_shuffle": "PG-shuffle-noctx: xao tron canh E1/E2 nhu PG-shuffle, DUNG LAI cau hinh PG-noctx da chon o tung fold (khong do lai).",
+  "C": "Chi dung anh, khong dung lam sang -> giu nguyen ban vong 1. Da kiem: oof_cal_C va test_cal_C trong file vong 2 trung hoan toan voi vong 1 (chi so sanh mang, khong cham)."
+ },
+ "mo_hinh": {
+  "C": "run_baselines_v3_nghe10.npz (vong 1, khoa test_cal_C)",
+  "L0": "run_baselines_v3_nghe10_botinh.npz (test_cal_L0)",
+  "L2": "run_baselines_v3_nghe10_botinh.npz (test_cal_L2)",
+  "X0": "run_baselines_v3_nghe10_botinh.npz (test_cal_X0)",
+  "X2": "run_baselines_v3_nghe10_botinh.npz (test_cal_X2)",
+  "GAT": "run_baselines_v3_nghe10_botinh.npz (test_cal_GAT)",
+  "B3b": "run_baselines_v3_nghe10_botinh.npz (test_cal_B3b)",
+  "T2": "run_T2_nghe10_botinh.npz (test_cal)",
+  "PG": "run_PG-noctx_nghe10.npz (test_cal)",
+  "PG-shuffle": "run_PG-shuffle-noctx_nghe10.npz (test_cal)"
+ },
+ "du_doan": "test_cal (baselines: test_cal_<m>) = trung binh 5 mo hinh fold, Platt trong fold, da sinh luc huan luyen, chua cham. Khong huan luyen lai.",
+ "ma_bam_file": {
+  "run_baselines_v3_nghe10.npz": "e270917d4d446f42",
+  "run_baselines_v3_nghe10_botinh.npz": "0615ccdbd928d3d5",
+  "run_T2_nghe10_botinh.npz": "e97a2e15086fef64",
+  "run_PG-noctx_nghe10.npz": "a9379284e305afc0",
+  "run_PG-shuffle-noctx_nghe10.npz": "362f635c8e898054",
+  "selected_T2_nghe10_botinh.json": "b00e175496b1a4a9",
+  "selected_PG-noctx_nghe10.json": "e7305d7980b8fc27",
+  "chon_baselines_v3_nghe10_botinh.csv": "08ef313f622425d3",
+  "p05_folds.npz": "8d1f4e38ea43c5a4",
+  "img_v3.npz": "10d490ce413a9d80"
+ },
+ "ma_bam_ghi_chu": "sha256, 16 ky tu dau, tinh tren cache_v3 ngay 2026-11-27. Script cham vong 2 (viet sau) phai kiem lai cac ma nay va ghi ma bam cua chinh no truoc khi cham.",
+ "nhom": {
+  "có ảnh": "test & has_img",
+  "không ảnh": "test & ~has_img",
+  "toàn bộ": "test (mo hinh co du doan ca hai nhom)"
+ },
+ "chi_so": [
+  "ROC-AUC gộp",
+  "AUC trong lô (chỉ nhóm có ảnh; trung bình theo cỡ lô, bỏ lô một nhãn)",
+  "PR-AUC",
+  "Brier"
+ ],
+ "ktc": "95% phân vị, bootstrap 1000 lần theo người (uid2), seed 42",
+ "so_sanh_ghep_cap": [
+  {"a": "PG", "b": "C", "nhom": "có ảnh", "chi_so": "AUC trong lô", "ghi_chu": "H1a"},
+  {"a": "PG", "b": "L0", "nhom": "không ảnh", "chi_so": "ROC-AUC gộp", "ghi_chu": "H1b"},
+  {"a": "PG", "b": "T2", "nhom": "có ảnh", "chi_so": "AUC trong lô", "ghi_chu": "H3a"},
+  {"a": "PG", "b": "T2", "nhom": "không ảnh", "chi_so": "ROC-AUC gộp", "ghi_chu": "H3b"},
+  {"a": "L2", "b": "L0", "nhom": "có ảnh", "chi_so": "ROC-AUC gộp"},
+  {"a": "L2", "b": "L0", "nhom": "có ảnh", "chi_so": "AUC trong lô"},
+  {"a": "X2", "b": "X0", "nhom": "có ảnh", "chi_so": "ROC-AUC gộp"},
+  {"a": "X2", "b": "X0", "nhom": "có ảnh", "chi_so": "AUC trong lô"},
+  {"a": "PG", "b": "L0", "nhom": "có ảnh", "chi_so": "ROC-AUC gộp"},
+  {"a": "PG", "b": "L0", "nhom": "có ảnh", "chi_so": "AUC trong lô"},
+  {"a": "C", "b": "L0", "nhom": "có ảnh", "chi_so": "ROC-AUC gộp"},
+  {"a": "C", "b": "L0", "nhom": "có ảnh", "chi_so": "AUC trong lô"},
+  {"a": "PG", "b": "PG-shuffle", "nhom": "có ảnh", "chi_so": "AUC trong lô", "ghi_chu": "H2 — MOI o vong 2 (vong 1 khong cham vi PG-shuffle khong thuoc 9 mo hinh khoa)"}
+ ],
+ "so_sanh_vong_1_vong_2": "Bang dat canh nhau chi so test vong 1 (doc tu tuan6_test_mot_lan/chi_so.csv, khong tinh lai) va vong 2, cung nhom, cung chi so. Chi mo ta, khong kiem dinh.",
+ "do_nhay": "bỏ các lượt bnn=Có & ketqua=2 & có ảnh (định nghĩa g57 trong v3_p045.py), tính lại nhóm có ảnh",
+ "thu_tu": "1) commit file nay  2) viet v3_test_vong2.py (file moi, khong sua v3_test_mot_lan.py), che do 'thu' chay tren dev OOF (oof_cal), khong doc test  3) nguoi lam duyet  4) che do 'test' cham MOT LAN, tu choi chay neu ma bam lech hoac da co ket qua",
+ "dau_ra": "results_v3/tuan9_vong2_botinh/ (thu muc moi, khong ghi vao tuan6_test_mot_lan/)",
+ "quy_tac": "Cham mot lan; khong sua mo hinh, nguong hay script sau khi xem test vong 2. Khong co vong 3. Lech nao phai ghi vao lich_su_sua.",
+ "lich_su_sua": [
+  {"ngay": "2026-11-27", "truoc_khi_xem_test": true, "noi_dung": "Nguoi lam duyet khai bao va chon CHUA commit truoc khi cham. Thay cho commit: script cham ghi ma bam sha256 cua chinh file khai bao nay va cua script vao bao cao + run_config, va o che do 'test' tu choi chay neu da co ket qua."}
+ ]
+}

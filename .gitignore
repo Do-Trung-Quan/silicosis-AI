@@ -216,3 +216,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================================================================
+# DỮ LIỆU RIÊNG TƯ — KHÔNG BAO GIỜ COMMIT
+# ==============================================================================
+# Dữ liệu gốc (họ tên, năm sinh, số điện thoại, ảnh X-quang, bảng khám) và mọi bảng mức từng lượt khám / từng người
+# nằm ngoài repo. Repo chỉ chứa mã, báo cáo số liệu gộp và gói mô hình để chạy suy luận.
+data/
+*.xlsx
+~$*
+*.zip
+
+# Bộ nhớ đệm khi huấn luyện: chứa mã lượt khám và mã người
+cache_pg/
+PAG/cache*/
+PAG/chexfound/
+PAG/qa_*KHONG_CHIA_SE*/
+phase0/
+progress/
+
+# Bảng định danh / siêu dữ liệu mức từng lượt khám và từng phim
+**/patient_identity.parquet
+**/fusion_node_meta.parquet
+**/image_index.parquet
+**/*_meta.csv
+**/LOCAL_ONLY_*
+
+# Trọng số và dữ liệu nhị phân: không commit (bản mô hình chạy trên web nằm ở repo silicosis-backend, predict/ml/pg/)
+*.pt
+*.pth
+*.pkl
+*.npz
+
+# Phiếu kết quả tải từ web (có thể chứa thông tin bệnh nhân) và bản nháp quyển đồ án
+SilicoCare-*.pdf
+doc/*.docx
+
+# Thư mục của các nhánh thí nghiệm cũ (đã gỡ khỏi repo): nếu còn trên máy cá nhân thì không commit lại
+output/
+fusion/
+imagefeat/
+FinetuneNewData/
